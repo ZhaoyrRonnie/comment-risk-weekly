@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>集评审核风险周报 · 2026.11.27–12.03</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f6f8;--card:#fff;--line:#e3e6ea;--txt:#1a1d21;--sub:#666e7a;
+  --red:#d92d20;--red-bg:#fef3f2;--green:#067647;--green-bg:#ecfdf3;
+  --blue:#175cd3;--blue-bg:#eff8ff;--amber:#b54708;--amber-bg:#fffaeb;
+  --violet:#6941c6;--violet-bg:#f9f5ff;}
+body{background:var(--bg);color:var(--txt);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+header{margin-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:10px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.sub{color:var(--sub);font-size:14px;margin-top:10px}
+.meta-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--sub)}
+.chip.ok{background:var(--green-bg);border-color:#abefc6;color:var(--green);font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.kpi .k{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:8px}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi .d{font-size:12px;margin-top:7px;color:var(--sub)}
+.kpi.hot{background:linear-gradient(180deg,#fff 0%,var(--red-bg) 100%);border-color:#fda29b}
+.kpi.hot .v{color:var(--red)}
+.kpi.good .v{color:var(--green)}
+.kpi.blue .v{color:var(--blue)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-top:18px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-n{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+h2{font-size:20px;font-weight:750;letter-spacing:-.01em}
+.sec-sub{color:var(--sub);font-size:13.5px;margin-bottom:18px}
+h3{font-size:14px;font-weight:700;margin:24px 0 10px}
+.verdict{background:var(--blue-bg);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;font-size:14px;margin:16px 0 4px}
+.verdict b{color:var(--blue)}
+.warn{background:var(--amber-bg);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:16px 18px;font-size:13.5px}
+.warn ul{margin:8px 0 0 18px} .warn li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th{text-align:right;font-weight:700;color:var(--sub);font-size:11.5px;letter-spacing:.04em;padding:9px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:9px 10px;border-bottom:1px solid #f0f2f4}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbfc}
+.tl{text-align:left}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hi{font-weight:750}
+.up{color:var(--red);font-weight:700} .down{color:var(--green);font-weight:700} .flat{color:var(--sub)}
+.tag-new{display:inline-block;background:var(--violet-bg);color:var(--violet);font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;vertical-align:1px}
+.scroll{max-height:520px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.scroll table{margin:0}
+.scroll th{position:sticky;top:0;background:#fbfcfd;z-index:2}
+.barrow{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;margin:9px 0}
+.barlab{font-size:13px;font-weight:650}
+.bartrack{display:flex;flex-direction:column;gap:3px}
+.bar{height:20px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;min-width:2px}
+.bar span{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.b-prev{background:#dfe4ea;color:#4a5260}
+.b-curr{background:linear-gradient(90deg,#f04438,#d92d20);color:#fff}
+.charts{display:flex;gap:40px;align-items:flex-end;justify-content:center;padding:22px 0 6px;flex-wrap:wrap}
+.tcol,.acol{display:flex;flex-direction:column;align-items:center;width:112px}
+.tbar{width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#f97066,#d92d20)}
+.tcol:first-child .tbar{background:linear-gradient(180deg,#cfd6de,#98a2b3)}
+.tcol:nth-child(2) .tbar{background:linear-gradient(180deg,#fdba74,#f79009)}
+.tval{font-size:15px;font-weight:800;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.tlab{font-size:11.5px;color:var(--sub);margin-top:9px;text-align:center}
+.abar{width:52px;border-radius:6px}
+.a-base{background:#98a2b3} .a-new{background:#d92d20}
+.a-grow{background:#f79009} .a-total{background:#175cd3}
+.aval{font-size:14px;font-weight:800;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.alab{font-size:11.5px;color:var(--sub);margin-top:9px;text-align:center}
+.legend{display:flex;gap:20px;justify-content:center;font-size:11.5px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+ol.acts{margin:14px 0 0;padding-left:0;list-style:none;counter-reset:a}
+ol.acts li{counter-increment:a;position:relative;padding:13px 0 13px 44px;border-bottom:1px dashed var(--line);font-size:13.5px}
+ol.acts li:last-child{border-bottom:none}
+ol.acts li::before{content:counter(a);position:absolute;left:0;top:13px;width:26px;height:26px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
+</style>
+<style>
+.wknav{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.94);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #e3e6ea}
+.wknav-inner{max-width:1380px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wknav-brand{font-size:13px;font-weight:800;letter-spacing:-.01em;color:#1a1d21;white-space:nowrap}
+.wknav-brand em{font-style:normal;color:#175cd3}
+.wknav-tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;
+ scrollbar-width:thin;padding-bottom:2px}
+.wknav-tabs::-webkit-scrollbar{height:5px}
+.wknav-tabs::-webkit-scrollbar-thumb{background:#d0d5dd;border-radius:3px}
+.wk-tab{display:block;padding:6px 9px;border:1px solid #e3e6ea;border-radius:9px;background:#fff;
+ text-decoration:none;color:#1a1d21;line-height:1.3;white-space:nowrap;transition:all .14s;flex:0 0 auto}
+.wk-tab:hover{border-color:#175cd3;background:#f7faff}
+.wk-tab.on{background:#175cd3;border-color:#175cd3;color:#fff;box-shadow:0 2px 8px rgba(23,92,211,.24)}
+.wk-tab .t{display:block;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.wk-badge{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;
+ background:#ecfdf3;color:#067647;margin-left:5px;vertical-align:1px}
+.wk-tab.on .wk-badge{background:rgba(255,255,255,.24);color:#fff}
+@media(max-width:880px){.wknav-tabs{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wknav"><div class="wknav-inner"><div class="wknav-brand">DramaBox <em>·</em> 集评审核风险周报</div><div class="wknav-tabs"><a class="wk-tab" href="index.html" title="12.04–12.10　12,972 条 · 拒绝率 6.14%"><span class="t">12.04–12.10<span class="wk-badge">最新</span></span></a><a class="wk-tab on" href="week-1127-1203.html" title="11.27–12.03　12,949 条 · 拒绝率 6.77%"><span class="t">11.27–12.03</span></a><a class="wk-tab" href="week-1120-1126.html" title="11.20–11.26　14,133 条 · 拒绝率 7.24%"><span class="t">11.20–11.26</span></a><a class="wk-tab" href="week-1113-1119.html" title="11.13–11.19　14,505 条 · 拒绝率 7.36%"><span class="t">11.13–11.19</span></a><a class="wk-tab" href="week-1106-1112.html" title="11.06–11.12　14,020 条 · 拒绝率 7.08%"><span class="t">11.06–11.12</span></a><a class="wk-tab" href="week-1030-1105.html" title="10.30–11.05　11,852 条 · 拒绝率 5.99%"><span class="t">10.30–11.05</span></a><a class="wk-tab" href="week-1023-1029.html" title="10.23–10.29　12,418 条 · 拒绝率 6.80%"><span class="t">10.23–10.29</span></a><a class="wk-tab" href="week-1016-1022.html" title="10.16–10.22　12,182 条 · 拒绝率 6.88%"><span class="t">10.16–10.22</span></a><a class="wk-tab" href="week-1009-1015.html" title="10.09–10.15　12,707 条 · 拒绝率 7.26%"><span class="t">10.09–10.15</span></a><a class="wk-tab" href="week-1002-1008.html" title="10.02–10.08　11,875 条 · 拒绝率 7.30%"><span class="t">10.02–10.08</span></a><a class="wk-tab" href="week-0925-1001.html" title="9.25–10.01　7,880 条 · 拒绝率 4.81%"><span class="t">9.25–10.01</span></a><a class="wk-tab" href="week-0918-0924.html" title="9.18–9.24　9,814 条 · 拒绝率 7.22%"><span class="t">9.18–9.24</span></a><a class="wk-tab" href="week-0911-0917.html" title="9.11–9.17　6,517 条 · 拒绝率 6.64%"><span class="t">9.11–9.17</span></a><a class="wk-tab" href="week-0904-0910.html" title="9.04–9.10　1,611 条 · 拒绝率 2.20%"><span class="t">9.04–9.10</span></a><a class="wk-tab" href="week-0828-0903.html" title="8.28–9.03　1,032 条 · 拒绝率 未知"><span class="t">8.28–9.03</span></a></div></div></div>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">DramaBox · 内容审核周报 · 历史周 · 11.27–12.03</div>
+  <h1>集评审核风险分析</h1>
+  <div class="sub">2026.11.27–12.03　对比　2026.11.20–11.26　·　天净 · 文本风险原因排行（渠道：评论）</div>
+  <div class="meta-line">
+    <span class="chip ok">✓ 两周渠道口径一致（评论）</span>
+    <span class="chip">拒绝总数 12,949 条</span>
+    <span class="chip">集评总量 191,200 条 · 拒绝率 6.77%</span>
+    <span class="chip">三级标签 95 个</span>
+    <span class="chip">近期无策略改动</span>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="k">本周拒绝总数</div><div class="v">12,949</div>
+    <div class="d">上周 14,133　<span class="down">▼ -8.4%</span></div>
+  </div>
+  <div class="kpi blue">
+    <div class="k">存量类目变化</div><div class="v">-8.5%</div>
+    <div class="d">14,133 → 12,930（-8.5%），本周为下降周，全类目同步回落</div>
+  </div>
+  <div class="kpi good">
+    <div class="k">新增拦截面贡献</div><div class="v">0.1%</div>
+    <div class="d">仅 16 个新标签、19 条，<b>策略未扩容</b></div>
+  </div>
+  <div class="kpi">
+    <div class="k">本周拒绝率</div><div class="v">6.77%</div>
+    <div class="d">盘量 191,200 条，较上周下降 0.47 个百分点</div>
+  </div>
+</div>
+
+<section>
+  <div class="sec-h"><span class="sec-n">00</span><h2>数据口径说明</h2></div>
+  <div class="sec-sub">十四周同口径（评论）；近期无策略改动；本周焦点：连续三周 ≥7% 后回落至 6.77%、中重度普跌、涉政唯一逆势</div>
+  <div class="warn">
+    <b>需先说明：</b>
+    <ul>
+      
+      <li><b>拒绝率跌破新中枢，先按常规波动核查</b>：14,133 → 12,949（-8.4%），
+        盘量 195,200 → 191,200（-2.0%），
+        拒绝率 7.24% → 6.77%（-0.47 个百分点），
+        跌出上周上修的 7.1%–7.4% 中枢。按上周拒绝率测算「应有」约 13,843 条，
+        缺口 894 条（6.5%）——与 W7 的 5.3% 同量级偏上，
+        <b>列 24h 核查、暂不定性执行侧少拦</b>（W9 的 11.9% 才触发该定性）。</li>
+      <li><b>回落由中重度普跌主导，轻度线基本持平</b>：可比类目贡献降幅 101.6%，
+        新增拦截面仅 19 条（占 0.1%）；
+        降幅六成来自辱骂、四成来自色情。轻度四类合计仅 4.6%，
+        而<b>重度性骚扰 -19.4%、重度人身攻击 -24.9%、污秽辱骂 -15.8% 大幅回落</b>——
+        <b>与 W12「轻度降、重度升」的形态完全反转</b>。</li>
+      <li><b>标签体系</b>：三级标签由上周 <b>97 个</b> 变为本周 <b>95 个</b>，
+        新增拦截面（上周 = 0）共 <b>16 个标签、19 条</b>，
+        占本周拒绝量 <b>0.1%</b>、<b>本周为下降周，新增面不贡献增量</b>——
+        <b>近期无词库/阈值改动，新增面始终是尾部高敏类目，不构成拦截面扩张</b>。</li>
+      <li><b>盘量口径</b>：本周集评总量 <b>191,200</b> 条，拒绝率 <b>6.77%</b>
+        （上周 195,200 条 / 7.24%）。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">01</span><h2>整体概览：15 周走势定位</h2></div>
+  <div class="sec-sub">拒绝 14,133 → 12,949（-8.4%）；盘量 -2.0%，拒绝率 7.24% → 6.77% 跌出新中枢</div>
+  <div class="charts" style="gap:12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px"><div class="tcol" title="8.28–9.03　1,032 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">1,032</div><div class="tbar" style="height:14px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">8/28</div></div>
+<div class="tcol" title="9.04–9.10　1,611 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">1,611</div><div class="tbar" style="height:22px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">9/4</div></div>
+<div class="tcol" title="9.11–9.17　6,517 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">6,517</div><div class="tbar" style="height:90px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">9/11</div></div>
+<div class="tcol" title="9.18–9.24　9,814 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">9,814</div><div class="tbar" style="height:135px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">9/18</div></div>
+<div class="tcol" title="9.25–10.01　7,880 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">7,880</div><div class="tbar" style="height:109px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">9/25</div></div>
+<div class="tcol" title="10.02–10.08　11,875 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">11,875</div><div class="tbar" style="height:164px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">10/2</div></div>
+<div class="tcol" title="10.09–10.15　12,707 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">12,707</div><div class="tbar" style="height:175px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">10/9</div></div>
+<div class="tcol" title="10.16–10.22　12,182 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">12,182</div><div class="tbar" style="height:168px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">10/16</div></div>
+<div class="tcol" title="10.23–10.29　12,418 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">12,418</div><div class="tbar" style="height:171px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">10/23</div></div>
+<div class="tcol" title="10.30–11.05　11,852 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">11,852</div><div class="tbar" style="height:163px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">10/30</div></div>
+<div class="tcol" title="11.06–11.12　14,020 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">14,020</div><div class="tbar" style="height:193px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">11/6</div></div>
+<div class="tcol" title="11.13–11.19　14,505 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">14,505</div><div class="tbar" style="height:200px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">11/13</div></div>
+<div class="tcol" title="11.20–11.26　14,133 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">14,133</div><div class="tbar" style="height:195px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">11/20</div></div>
+<div class="tcol" title="11.27–12.03　12,949 条"><div class="tval" style="color:#667085;font-size:10.5px;letter-spacing:-.02em">12,949</div><div class="tbar" style="height:179px;width:30px;background:#98a2b3"></div><div class="tlab" style="font-weight:600;font-size:10px;white-space:nowrap">11/27</div></div>
+<div class="tcol" title="12.04–12.10　12,972 条"><div class="tval" style="color:#175cd3;font-size:10.5px;letter-spacing:-.02em">12,972</div><div class="tbar" style="height:179px;width:30px;background:#175cd3"></div><div class="tlab" style="font-weight:800;font-size:10px;white-space:nowrap">12/4</div></div></div>
+  <div class="legend">
+    <span><i style="background:#98a2b3"></i>其他周</span>
+    
+    <span><i style="background:#175cd3"></i>本周</span>
+  </div>
+  <h3>15 周拒绝数与拒绝率</h3>
+  <table>
+    <thead><tr><th>周次</th><th>拒绝数</th><th>量级</th><th>盘量</th><th>拒绝率</th><th>环比</th></tr></thead>
+    <tbody><tr><td class="tl"><b>8.28–9.03</b></td><td class="n hi">1,032</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:9px"></div></td><td class="n">未知</td><td class="n">未知</td><td class="n">—</td></tr>
+<tr><td class="tl"><b>9.04–9.10</b></td><td class="n hi">1,611</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:13px"></div></td><td class="n">73,381</td><td class="n">2.20%</td><td class="n"><span class="up">+56.1%</span></td></tr>
+<tr><td class="tl"><b>9.11–9.17</b></td><td class="n hi">6,517</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:54px"></div></td><td class="n">98,201</td><td class="n">6.64%</td><td class="n"><span class="up">+304.5%</span></td></tr>
+<tr><td class="tl"><b>9.18–9.24</b></td><td class="n hi">9,814</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:81px"></div></td><td class="n">136,000</td><td class="n">7.22%</td><td class="n"><span class="up">+50.6%</span></td></tr>
+<tr><td class="tl"><b>9.25–10.01</b></td><td class="n hi">7,880</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:65px"></div></td><td class="n">163,800</td><td class="n">4.81%</td><td class="n"><span class="down">-19.7%</span></td></tr>
+<tr><td class="tl"><b>10.02–10.08</b></td><td class="n hi">11,875</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:98px"></div></td><td class="n">162,700</td><td class="n">7.30%</td><td class="n"><span class="up">+50.7%</span></td></tr>
+<tr><td class="tl"><b>10.09–10.15</b></td><td class="n hi">12,707</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:105px"></div></td><td class="n">175,000</td><td class="n">7.26%</td><td class="n"><span class="up">+7.0%</span></td></tr>
+<tr><td class="tl"><b>10.16–10.22</b></td><td class="n hi">12,182</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:101px"></div></td><td class="n">177,100</td><td class="n">6.88%</td><td class="n"><span class="down">-4.1%</span></td></tr>
+<tr><td class="tl"><b>10.23–10.29</b></td><td class="n hi">12,418</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:103px"></div></td><td class="n">182,500</td><td class="n">6.80%</td><td class="n"><span class="up">+1.9%</span></td></tr>
+<tr><td class="tl"><b>10.30–11.05</b></td><td class="n hi">11,852</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:98px"></div></td><td class="n">197,700</td><td class="n">5.99%</td><td class="n"><span class="down">-4.6%</span></td></tr>
+<tr><td class="tl"><b>11.06–11.12</b></td><td class="n hi">14,020</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:116px"></div></td><td class="n">198,100</td><td class="n">7.08%</td><td class="n"><span class="up">+18.3%</span></td></tr>
+<tr><td class="tl"><b>11.13–11.19</b></td><td class="n hi">14,505</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:120px"></div></td><td class="n">197,200</td><td class="n">7.36%</td><td class="n"><span class="up">+3.5%</span></td></tr>
+<tr><td class="tl"><b>11.20–11.26</b></td><td class="n hi">14,133</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:117px"></div></td><td class="n">195,200</td><td class="n">7.24%</td><td class="n"><span class="down">-2.6%</span></td></tr>
+<tr style="background:#f5f8ff"><td class="tl"><b>11.27–12.03</b></td><td class="n hi">12,949</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:linear-gradient(90deg,#60a5fa,#175cd3);width:107px"></div></td><td class="n">191,200</td><td class="n">6.77%</td><td class="n"><span class="down">-8.4%</span></td></tr>
+<tr><td class="tl"><b>12.04–12.10</b></td><td class="n hi">12,972</td><td><div style="height:11px;border-radius:6px;min-width:2px;background:#cbd5e1;width:107px"></div></td><td class="n">211,400</td><td class="n">6.14%</td><td class="n"><span class="up">+0.2%</span></td></tr></tbody>
+  </table>
+  <div class="verdict">
+    <b>结论：</b>十四周走势 1,032 → 1,611 → 6,517 → 9,814 →
+    7,880 → 11,875 → 12,707 → 12,182 → 12,418 → 11,852 → 14,020 → 14,505 → 14,133 → <b>12,949</b>。
+    本周拒绝数 -8.4%，盘量 -2.0%，拒绝率 7.24% → <b>6.77%</b>（-0.47 个百分点），
+    缺口 6.5%。<br>
+    <b>结论：连续三周 ≥7% 后单周回落至 6.77%，先挂「需核查 24h」而非定性少拦</b>——
+    W9 曾单周跌至 5.99%（缺口 11.9%）后 W10 即恢复 7.08%，单周跌破不定性；
+    <b>上周「中枢上修至 7.1%–7.4%」的判断挂起待验证：若下周回到 7% 以上则维持，若连续两周 <6.9% 则中枢下修至 6.9%–7.2% 一带</b>。
+    本周回落由中重度普跌解释（详见模块 05），不是广告等单点因素，也不是风险改善的单一证据。
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">02</span><h2>本周需关注的策略与数据事项</h2></div>
+  <div class="sec-sub">无策略改动；本周关注：中重度普跌真实性、重度性骚扰台阶回落、涉政事件子项再冲高、缺口 6.5% 核查</div>
+  <table>
+    <thead><tr><th>关注事项</th><th>分类</th><th>状态</th><th>数据影响与建议</th></tr></thead>
+    <tbody>
+      <tr><td class="tl"><b>中重度普跌主导回落，轻度线基本持平</b><br><span style="font-size:11.5px;color:var(--sub)">重度性骚扰 -19.4% / 重度人身攻击 -24.9% / 污秽辱骂 -15.8%</span></td><td class="tl">数据事项</td><td class="tl"><span class="down">建议抽检</span></td><td class="tl">总量 -8.4% 的降幅里，轻度四类合计 8,681 → 8,285（仅 -4.6%），而重度性骚扰 1,545 → <b>1,246</b>（-19.4%）、重度人身攻击 547 → 411（-24.9%）、污秽辱骂 531 → 447（-15.8%）、口头禅 1,100 → 958（-12.9%）。<b>与 W9/W12「轻度降、重度升」的分化形态完全反转，跌幅集中在中重度</b>——抽检重点从「重度线上行真实性」回摆到「中重度回落真实性」：判断是内容回落还是拦截执行变化，勿急于调阈值</td></tr>
+      <tr><td class="tl"><b>重度性骚扰 1,5xx 台阶未守住，回落至 1,246</b><br><span style="font-size:11.5px;color:var(--sub)">1,545 → 1,246（-19.4%），缺口 33% 来自该类</span></td><td class="tl">数据事项</td><td class="tl"><span class="down">需查来源 48h</span></td><td class="tl">重度性骚扰 1,545 → <b>1,246</b>（-19.4%），<b>跌破 W7 以来全部周值（W7–W12 区间 1,363–1,658），回到 W3–W4 量级</b>。按上周拒绝率测算的缺口 894 条中约 1/3 来自它（-299 条）。十四周连线 347 → 571 → 809 → 1,131 → 950 → 1,409 → 1,438 → 1,363 → 1,390 → 1,377 → 1,658 → 1,563 → 1,545 → 1,246，累计 +259%。<b>若下周继续 <1,300 则确认台阶回落；若回升至 1,4xx 以上，则本周与总量缺口同源（执行侧少拦），需并案核查</b></td></tr>
+      <tr><td class="tl"><b>涉政唯一逆势 +4.6%，事件驱动子项再冲高</b><br><span style="font-size:11.5px;color:var(--sub)">共产党 +200%、一号领导 +108%、党政军 +57%、黑人歧视 +34%</span></td><td class="tl">数据事项</td><td class="tl"><span class="up">需查来源 48h</span></td><td class="tl">涉政一级 719 → 752（+4.6%），五类中唯一逆势。子项全面冲高：共产党 8 → 24（+200%）、一号领导 13 → 27（+108%）、党政军 40 → 63（+57%）、黑人歧视 76 → 102（+34.2%）、军队 22 → 30（+36.4%）。<b>与 W10/W11 的事件驱动冲高同形态（当时均按剧集定位到来源），按剧集查来源</b>；另公检法 28 → 31（+10.7%）小量级连续两周上行，纳入观察</td></tr>
+      <tr><td class="tl"><b>广告 -11.3% 常规回落，「通用广告」未再跳变；网址二次异动</b><br><span style="font-size:11.5px;color:var(--sub)">通用广告 4→7，网址 +26.8%</span></td><td class="tl">数据异常</td><td class="tl"><span class="flat">待技术确认</span></td><td class="tl">广告一级 247 → 219（-11.3%），幅度的量级回归常规（对比六连异常期的 ±45%–150%）；「通用广告」4 → 7（+75%）维持个位数低位，<b>开关式跳变未再上演，六连异常暂稳</b>。但「联系方式:网址」41 → 52（+26.8%）为 W8（+45.5%）后再次异动，疑似联系方式 81 → 59（-27.2%）同步回落——<b>并案挂到广告词条技术确认（最高优先）之下观察，不单开核查</b></td></tr>
+      <tr><td class="tl"><b>缺口 894 条（6.5%），同 W7 量级偏上</b><br><span style="font-size:11.5px;color:var(--sub)">列 24h 核查，暂不定性执行侧少拦</span></td><td class="tl">数据事项</td><td class="tl"><span class="flat">需核查 24h</span></td><td class="tl">按上周拒绝率 7.24% 测算应拒约 13,843 条，实际 12,949 条，缺口 894 条（6.5%）。对照历史：W7 缺口 5.3%（常规波动）、W9 缺口 11.9%（后定性执行侧少拦）、W12 缺口 1.6%（常规）。<b>本周 6.5% 介于两者之间、明显低于 W9，先列 24h 核查；若下周拒绝率仍 <6.9% 且缺口继续 >5%，再升级定性并重估中枢</b></td></tr>
+      <tr><td class="tl"><b>「违禁:版权IP名称」挂载确认</b></td><td class="tl">策略配置</td><td class="tl"><span class="flat">待技术确认</span></td><td class="tl">连续多周拦截为 <b>0</b>，本周仍无命中，疑似策略未挂载或无命中，需技术团队确认配置是否生效</td></tr>
+    </tbody>
+  </table>
+  <div class="verdict" style="margin-top:16px">
+    <b>结论：</b>本周无策略改动。本周为下降周，可比类目贡献降幅 <b>101.6%</b>，
+    新增拦截面 16 个标签 19 条（占 0.1%）——
+    <b>无新口径进入，回落来自存量类目</b>。<br>
+    一级类目：辱骂 -6.7%（贡献降幅六成）、<b>色情 -18.8%（贡献四成）</b>、
+    广告 -11.3% 回落；<b>涉政 +4.6% 唯一逆势</b>；暴恐 20%（10 → 12，量级极小）。
+    <b>本周降幅分布在中重度多类目，与 W12 的「广告单点回撤」不同，不是单因素波动</b>。
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">03</span><h2>一级标签拒绝量变化</h2></div>
+  <div class="sec-sub">辱骂占 76.5% 降 6.7%；色情 -18.8% 为降幅最大一级类目；涉政唯一逆势</div>
+  <div class="barrow"><div class="barlab">辱骂</div><div class="bartrack"><div class="bar b-prev" style="width:100.00%"><span>10,614</span></div><div class="bar b-curr" style="width:93.29%"><span>9,902</span></div></div></div>
+<div class="barrow"><div class="barlab">色情</div><div class="bartrack"><div class="bar b-prev" style="width:23.96%"><span>2,543</span></div><div class="bar b-curr" style="width:19.45%"><span>2,064</span></div></div></div>
+<div class="barrow"><div class="barlab">涉政</div><div class="bartrack"><div class="bar b-prev" style="width:6.77%"><span>719</span></div><div class="bar b-curr" style="width:7.08%"><span>752</span></div></div></div>
+<div class="barrow"><div class="barlab">广告</div><div class="bartrack"><div class="bar b-prev" style="width:2.33%"><span>247</span></div><div class="bar b-curr" style="width:2.06%"><span>219</span></div></div></div>
+<div class="barrow"><div class="barlab">暴恐</div><div class="bartrack"><div class="bar b-prev" style="width:0.09%"><span>10</span></div><div class="bar b-curr" style="width:0.11%"><span>12</span></div></div></div>
+  <h3>一级标签明细（按本周拒绝量降序）</h3>
+  <table>
+    <thead><tr><th>一级标签</th><th>上周</th><th>本周</th><th>环比</th><th>本周占比</th><th>增量</th><th>增量贡献</th></tr></thead>
+    <tbody><tr><td class="tl"><b>辱骂</b></td><td class="n">10,614</td><td class="n hi">9,902</td><td class="n"><span class="down">▼ -6.7%</span></td><td class="n">76.47%</td><td class="n">-712</td><td class="n">+60.1%</td></tr>
+<tr><td class="tl"><b>色情</b></td><td class="n">2,543</td><td class="n hi">2,064</td><td class="n"><span class="down">▼ -18.8%</span></td><td class="n">15.94%</td><td class="n">-479</td><td class="n">+40.5%</td></tr>
+<tr><td class="tl"><b>涉政</b></td><td class="n">719</td><td class="n hi">752</td><td class="n"><span class="up">▲ +4.6%</span></td><td class="n">5.81%</td><td class="n">+33</td><td class="n">-2.8%</td></tr>
+<tr><td class="tl"><b>广告</b></td><td class="n">247</td><td class="n hi">219</td><td class="n"><span class="down">▼ -11.3%</span></td><td class="n">1.69%</td><td class="n">-28</td><td class="n">+2.4%</td></tr>
+<tr><td class="tl"><b>暴恐</b></td><td class="n">10</td><td class="n hi">12</td><td class="n"><span class="up">▲ +20.0%</span></td><td class="n">0.09%</td><td class="n">+2</td><td class="n">-0.2%</td></tr></tbody>
+  </table>
+  <div class="verdict">
+    <b>结论：</b>辱骂 <b>9,902</b>（-6.7%，占 76.5%），
+    降幅贡献六成，内部轻度持平、中重度回落（见模块 05）；
+    <b>色情 2,064（-18.8%）为降幅最大一级类目</b>，几乎全部来自性骚扰子类（2,163 → 1,713，-20.8%）；
+    涉政 752（+4.6%）唯一逆势；
+    广告 219（-11.3%）常规回落，六连异常未续演；
+    暴恐 12（量级极小）。
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">04</span><h2>二级标签拒绝量变化</h2></div>
+  <div class="sec-sub">前四类合计占 89.2%，四类全降；性骚扰 -20.8% 领跌</div>
+  <table>
+    <thead><tr><th>二级标签</th><th>上周</th><th>本周</th><th>环比</th><th>本周占比</th></tr></thead>
+    <tbody><tr><td class="tl">辱骂:不文明用语</td><td class="n">4,329</td><td class="n hi">4,024</td><td class="n"><span class="down">▼ -7.0%</span></td><td class="n">31.08%</td></tr>
+<tr><td class="tl">辱骂:人身攻击</td><td class="n">4,017</td><td class="n hi">3,794</td><td class="n"><span class="down">▼ -5.6%</span></td><td class="n">29.30%</td></tr>
+<tr><td class="tl">辱骂:人格侮辱</td><td class="n">2,197</td><td class="n hi">2,021</td><td class="n"><span class="down">▼ -8.0%</span></td><td class="n">15.61%</td></tr>
+<tr><td class="tl">色情:性骚扰</td><td class="n">2,163</td><td class="n hi">1,713</td><td class="n"><span class="down">▼ -20.8%</span></td><td class="n">13.23%</td></tr>
+<tr><td class="tl">涉政:国家机构</td><td class="n">272</td><td class="n hi">267</td><td class="n"><span class="down">▼ -1.8%</span></td><td class="n">2.06%</td></tr>
+<tr><td class="tl">涉政:涉政</td><td class="n">242</td><td class="n hi">218</td><td class="n"><span class="down">▼ -9.9%</span></td><td class="n">1.68%</td></tr>
+<tr><td class="tl">广告:联系方式</td><td class="n">138</td><td class="n hi">127</td><td class="n"><span class="down">▼ -8.0%</span></td><td class="n">0.98%</td></tr>
+<tr><td class="tl">涉政:种族主义</td><td class="n">76</td><td class="n hi">102</td><td class="n"><span class="up">▲ +34.2%</span></td><td class="n">0.79%</td></tr>
+<tr><td class="tl">色情:商品</td><td class="n">113</td><td class="n hi">100</td><td class="n"><span class="down">▼ -11.5%</span></td><td class="n">0.77%</td></tr>
+<tr><td class="tl">色情:SM</td><td class="n">110</td><td class="n hi">98</td><td class="n"><span class="down">▼ -10.9%</span></td><td class="n">0.76%</td></tr>
+<tr><td class="tl">广告:广告</td><td class="n">95</td><td class="n hi">82</td><td class="n"><span class="down">▼ -13.7%</span></td><td class="n">0.63%</td></tr>
+<tr><td class="tl">涉政:党政军</td><td class="n">40</td><td class="n hi">63</td><td class="n"><span class="up">▲ +57.5%</span></td><td class="n">0.49%</td></tr>
+<tr><td class="tl">辱骂:诅咒</td><td class="n">60</td><td class="n hi">55</td><td class="n"><span class="down">▼ -8.3%</span></td><td class="n">0.42%</td></tr>
+<tr><td class="tl">色情:变态色情</td><td class="n">51</td><td class="n hi">43</td><td class="n"><span class="down">▼ -15.7%</span></td><td class="n">0.33%</td></tr>
+<tr><td class="tl">色情:性诱惑</td><td class="n">44</td><td class="n hi">40</td><td class="n"><span class="down">▼ -9.1%</span></td><td class="n">0.31%</td></tr>
+<tr><td class="tl">涉政:公检法</td><td class="n">28</td><td class="n hi">31</td><td class="n"><span class="up">▲ +10.7%</span></td><td class="n">0.24%</td></tr>
+<tr><td class="tl">涉政:一号领导</td><td class="n">13</td><td class="n hi">27</td><td class="n"><span class="up">▲ +107.7%</span></td><td class="n">0.21%</td></tr>
+<tr><td class="tl">色情:情色三级</td><td class="n">23</td><td class="n hi">26</td><td class="n"><span class="up">▲ +13.0%</span></td><td class="n">0.20%</td></tr></tbody>
+  </table>
+  <div style="font-size:12.5px;color:var(--sub);margin-top:12px;line-height:1.75">
+    本周共 50 个二级标签，此处列示本周拒绝量 Top 18。
+    <b>本周归零的二级类目：</b>涉政:法轮功（1→0）；涉政:反华辱华（1→0）；暴恐:枪击事件（1→0）；涉政:国内敏感议题（1→0）；涉政:邪教（4→0）；辱骂:祖安段子（1→0）。
+  </div>
+  <div class="verdict">
+    <b>结论：</b>辱骂:不文明用语 4,024（-7.0%）、
+    辱骂:人身攻击 3,794（-5.6%）、
+    辱骂:人格侮辱 2,021（-8.0%）、
+    色情:性骚扰 1,713（<b>-20.8%</b>，领跌），
+    前四项合计占 <b>89.2%</b>。
+    <b>与 W12 的「内部再分配」（一涨一跌）不同，本周四类同向回落</b>；
+    逆势项集中在涉政子类与小量级类目（外貌辱骂 206 → 242，+17.5%）。
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">05</span><h2>三级标签明细</h2></div>
+  <div class="sec-sub">轻度四类 8,285（占 64.0%，+2.6pp）；重度线全面回落</div>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:6px">三级标签 TOP 22（按本周拒绝量）</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>三级标签</th><th>上周</th><th>本周</th><th>环比</th><th>占比</th></tr></thead>
+        <tbody><tr><td class="tl">辱骂:人身攻击:轻度人身攻击</td><td class="n">3,470</td><td class="n hi">3,383</td><td class="n"><span class="down">▼ -2.5%</span></td><td class="n">26.13%</td></tr>
+<tr><td class="tl">辱骂:不文明用语:轻度不文明用语</td><td class="n">2,967</td><td class="n hi">2,861</td><td class="n"><span class="down">▼ -3.6%</span></td><td class="n">22.09%</td></tr>
+<tr><td class="tl">色情:性骚扰:重度性骚扰</td><td class="n">1,545</td><td class="n hi">1,246</td><td class="n"><span class="down">▼ -19.4%</span></td><td class="n">9.62%</td></tr>
+<tr><td class="tl">辱骂:人格侮辱:智力素质辱骂</td><td class="n">1,144</td><td class="n hi">1,083</td><td class="n"><span class="down">▼ -5.3%</span></td><td class="n">8.36%</td></tr>
+<tr><td class="tl">辱骂:不文明用语:口头禅</td><td class="n">1,100</td><td class="n hi">958</td><td class="n"><span class="down">▼ -12.9%</span></td><td class="n">7.40%</td></tr>
+<tr><td class="tl">辱骂:人格侮辱:污秽辱骂</td><td class="n">531</td><td class="n hi">447</td><td class="n"><span class="down">▼ -15.8%</span></td><td class="n">3.45%</td></tr>
+<tr><td class="tl">辱骂:人身攻击:重度人身攻击</td><td class="n">547</td><td class="n hi">411</td><td class="n"><span class="down">▼ -24.9%</span></td><td class="n">3.17%</td></tr>
+<tr><td class="tl">涉政:国家机构:国家机构</td><td class="n">272</td><td class="n hi">267</td><td class="n"><span class="down">▼ -1.8%</span></td><td class="n">2.06%</td></tr>
+<tr><td class="tl">辱骂:人格侮辱:外貌辱骂</td><td class="n">206</td><td class="n hi">242</td><td class="n"><span class="up">▲ +17.5%</span></td><td class="n">1.87%</td></tr>
+<tr><td class="tl">涉政:涉政:涉政</td><td class="n">242</td><td class="n hi">218</td><td class="n"><span class="down">▼ -9.9%</span></td><td class="n">1.68%</td></tr>
+<tr><td class="tl">色情:性骚扰:影射性骚扰</td><td class="n">278</td><td class="n hi">209</td><td class="n"><span class="down">▼ -24.8%</span></td><td class="n">1.61%</td></tr>
+<tr><td class="tl">辱骂:不文明用语:重度色情粗口</td><td class="n">262</td><td class="n hi">205</td><td class="n"><span class="down">▼ -21.8%</span></td><td class="n">1.58%</td></tr>
+<tr><td class="tl">辱骂:人格侮辱:渣女辱骂</td><td class="n">217</td><td class="n hi">150</td><td class="n"><span class="down">▼ -30.9%</span></td><td class="n">1.16%</td></tr>
+<tr><td class="tl">涉政:种族主义:黑人歧视</td><td class="n">76</td><td class="n hi">102</td><td class="n"><span class="up">▲ +34.2%</span></td><td class="n">0.79%</td></tr>
+<tr><td class="tl">色情:商品:成人用品</td><td class="n">113</td><td class="n hi">100</td><td class="n"><span class="down">▼ -11.5%</span></td><td class="n">0.77%</td></tr>
+<tr><td class="tl">辱骂:人格侮辱:动物类比辱骂</td><td class="n">99</td><td class="n hi">99</td><td class="n"><span class="flat">— 0.0%</span></td><td class="n">0.76%</td></tr>
+<tr><td class="tl">色情:SM:SM</td><td class="n">110</td><td class="n hi">98</td><td class="n"><span class="down">▼ -10.9%</span></td><td class="n">0.76%</td></tr>
+<tr><td class="tl">广告:广告:广告</td><td class="n">95</td><td class="n hi">82</td><td class="n"><span class="down">▼ -13.7%</span></td><td class="n">0.63%</td></tr>
+<tr><td class="tl">色情:性骚扰:贞操骚扰</td><td class="n">64</td><td class="n hi">69</td><td class="n"><span class="up">▲ +7.8%</span></td><td class="n">0.53%</td></tr>
+<tr><td class="tl">色情:性骚扰:做爱动作骚扰</td><td class="n">67</td><td class="n hi">59</td><td class="n"><span class="down">▼ -11.9%</span></td><td class="n">0.46%</td></tr>
+<tr><td class="tl">广告:联系方式:疑似联系方式</td><td class="n">81</td><td class="n hi">59</td><td class="n"><span class="down">▼ -27.2%</span></td><td class="n">0.46%</td></tr>
+<tr><td class="tl">辱骂:诅咒:死亡诅咒</td><td class="n">60</td><td class="n hi">55</td><td class="n"><span class="down">▼ -8.3%</span></td><td class="n">0.42%</td></tr></tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3 style="margin-top:6px">新增拦截面（上周 = 0，共 16 项 / 19 条）</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>新增标签</th><th>本周拒绝</th><th>占比</th></tr></thead>
+        <tbody><tr><td class="tl">色情:性诱惑:重度性诱惑</td><td class="n hi">2</td><td class="n">0.02%</td></tr><tr><td class="tl">涉政:宗教:其他宗教</td><td class="n hi">2</td><td class="n">0.02%</td></tr><tr><td class="tl">涉政:负面事件:恶性刑事案件</td><td class="n hi">2</td><td class="n">0.02%</td></tr><tr><td class="tl">涉政:敏感政治事件:反亲中</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">广告:营销广告:金融套现广告</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">涉政:国外领导人:朝鲜领导人</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">涉政:一号领导:一号领导夫人</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">涉政:政府:政府公职人员语义</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">色情:性骚扰:性分泌物骚扰</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">广告:联系方式:公众号</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">暴恐:人体血腥:尸体血腥</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">涉政:一号领导:一号领导恶搞绰号</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">涉政:国内领导人:常委领导语义</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">色情:情色三级:情色人物</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">涉政:负面事件:灾难事故</td><td class="n hi">1</td><td class="n">0.01%</td></tr><tr><td class="tl">涉政:反动分裂:人权组织</td><td class="n hi">1</td><td class="n">0.01%</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="verdict">
+    <b>结论：</b>轻度不文明 2,967 → 2,861（-3.6%）、
+    轻度人身攻击 3,470 → 3,383（-2.5%）、
+    口头禅 1,100 → 958（-12.9%）、
+    智力素质辱骂 1,144 → 1,083（-5.3%），
+    四类合计 <b>8,285 条（占 64.0%）</b>——
+    绝对量仅微降，占比被动 +2.6pp（重度跌得更多），<b>轻度盘面稳定，误杀风险未升高</b>。<br>
+    重度线全面回落：重度人身攻击 547 → 411（-24.9%，W12 的 +33.4% 全部回吐）、
+    污秽辱骂 531 → 447（-15.8%）、
+    影射性骚扰 278 → 209（-24.8%）、
+    重度性骚扰 1,545 → 1,246（-19.4%）。
+    <b>抽检重点回摆到「中重度回落真实性」，48h 内出结论。</b>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">06</span><h2>核心结论与建议</h2></div>
+  <div class="sec-sub">总体结论 + 建议（按优先级）</div>
+  <h3 style="margin-top:6px">总体结论</h3>
+  <div class="verdict" style="margin-top:0">
+    本周拒绝 14,133 → <b>12,949 条（-8.4%）</b>，盘量 -2.0%，
+    拒绝率 <b>7.24% → 6.77%（-0.47 个百分点）</b>，
+    缺口 894 条（6.5%），列 24h 核查、暂不定性执行侧少拦。<br>
+    <b>核心结论一：连续三周 ≥7% 后单周回落至 6.77%。按 W9 先例（单周跌破后即恢复），中枢 7.1%–7.4% 的上修判断挂起待验证：
+    下周回 7% 以上则维持，连续两周 <6.9% 则下修。</b><br>
+    <b>核心结论二：本周回落由中重度普跌主导（轻度四类仅 -4.6%，重度性骚扰 -19.4%、重度人身攻击 -24.9%），
+    与 W12「轻度降重度升」完全反转——抽检重点回摆到「中重度回落真实性」，判断内容回落还是拦截执行变化。</b><br>
+    需跟进：<b>① 缺口 24h 核查；② 重度性骚扰 48h 查来源（台阶回落、贡献缺口 1/3）；③ 涉政事件子项按剧集查来源</b>；
+    广告六连异常暂稳但技术确认仍最高优先（网址 +26.8% 并案观察）。
+  </div>
+  <h3>可执行建议</h3>
+  <ol class="acts">
+    
+    <li><b>缺口核查（24h）。</b>按上周拒绝率应拒约 13,843 条，缺口 894 条（6.5%），
+      同 W7 的 5.3% 量级偏上、明显低于 W9 的 11.9%——<b>先按常规波动核查执行侧，不下「少拦」定性</b>；
+      若下周拒绝率仍 <6.9% 且缺口继续 >5%，升级定性并重估中枢。</li>
+    <li><b>抽检回摆：中重度回落真实性（48h）。</b>重度性骚扰 1,545 → 1,246（-19.4%）跌破 W7 以来全部周值、
+      重度人身攻击 -24.9%（W12 涨幅全部回吐）、污秽辱骂 -15.8%——
+      <b>与 W9/W12 的轻重分化完全反转</b>，抽检样本向中重度回落项倾斜，判断内容回落还是拦截执行变化，勿急于调阈值。</li>
+    <li><b>重度性骚扰台阶判定（48h）。</b>1,5xx 台阶未守住、贡献总量缺口约 1/3；<b>若下周 <1,300 确认台阶回落，
+      若回升至 1,4xx 以上则与总量缺口同源（执行侧），并案核查</b>；十四周累计仍 +259%，上升线结论待下周复核。</li>
+    <li><b>涉政事件子项按剧集查来源（48h）。</b>涉政 +4.6% 五类唯一逆势，共产党 +200%、一号领导 +108%、
+      党政军 +57%、黑人歧视 +34.2% 全面冲高，<b>与 W10/W11 事件驱动同形态</b>，按剧集定位来源后评估是否延续。</li>
+    <li><b>广告词条技术确认维持最高优先。</b>本周「通用广告」4 → 7 未再跳变、六连异常暂稳，
+      但「联系方式:网址」+26.8%（W8 后再次异动）并案观察；<b>拿到变更记录后仍需按新口径重述 W9 起的广告结论</b>。</li>
+    <li><b>轻度类目按月度节奏抽检。</b>占比 64.0%（被动 +2.6pp，重度跌更多所致），轻度盘面稳定，不作误杀解读。</li>
+    <li><b>「违禁:版权IP名称」连续多周为 0</b>，配置疑似未挂载，建议技术团队确认。</li>
+  </ol>
+</section>
+
+<footer>
+  数据源：天净 · 文本风险原因排行（渠道=评论）· 2026.11.27–12.03 对比 2026.11.20–11.26　·　生成时间：2026-12-11<br>
+  近期策略与词库无任何改动，故不再单列策略观测；本报告基于下载报表，未做策略改动文档核验
+</footer>
+
+</div>
+</body>
+</html>
