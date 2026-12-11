@@ -88,26 +88,26 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
 <style>
 .wknav{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.94);
  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #e3e6ea}
-.wknav-inner{max-width:1380px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wknav-inner{max-width:1380px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .wknav-brand{font-size:13px;font-weight:800;letter-spacing:-.01em;color:#1a1d21;white-space:nowrap}
 .wknav-brand em{font-style:normal;color:#175cd3}
-.wknav-tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;
- scrollbar-width:thin;padding-bottom:2px}
-.wknav-tabs::-webkit-scrollbar{height:5px}
-.wknav-tabs::-webkit-scrollbar-thumb{background:#d0d5dd;border-radius:3px}
-.wk-tab{display:block;padding:6px 9px;border:1px solid #e3e6ea;border-radius:9px;background:#fff;
- text-decoration:none;color:#1a1d21;line-height:1.3;white-space:nowrap;transition:all .14s;flex:0 0 auto}
-.wk-tab:hover{border-color:#175cd3;background:#f7faff}
-.wk-tab.on{background:#175cd3;border-color:#175cd3;color:#fff;box-shadow:0 2px 8px rgba(23,92,211,.24)}
-.wk-tab .t{display:block;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.wk-badge{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;
- background:#ecfdf3;color:#067647;margin-left:5px;vertical-align:1px}
-.wk-tab.on .wk-badge{background:rgba(255,255,255,.24);color:#fff}
-@media(max-width:880px){.wknav-tabs{margin-left:0;width:100%}}
+.wknav-select{display:flex;align-items:center;gap:10px;margin-left:auto}
+.wknav-select .lbl{font-size:12px;color:#667085;font-weight:700;white-space:nowrap}
+.wk-sel-wrap{position:relative;display:inline-flex;align-items:center}
+.wk-sel-wrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;
+ border-right:2px solid #475467;border-bottom:2px solid #475467;transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.wk-sel{appearance:none;-webkit-appearance:none;min-width:250px;padding:9px 38px 9px 13px;
+ border:1px solid #d0d5dd;border-radius:9px;background:#fff;color:#1a1d21;
+ font-size:12.5px;font-weight:700;font-family:inherit;line-height:1.3;cursor:pointer;
+ font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(16,24,40,.05);transition:all .14s}
+.wk-sel:hover{border-color:#175cd3;background:#f7faff}
+.wk-sel:focus{outline:none;border-color:#175cd3;box-shadow:0 0 0 3px rgba(23,92,211,.13)}
+.wk-sel option{font-size:12.5px;font-weight:600;color:#1a1d21}
+@media(max-width:640px){.wknav-select{margin-left:0;width:100%}.wk-sel{flex:1;min-width:0}}
 </style>
 </head>
 <body>
-<div class="wknav"><div class="wknav-inner"><div class="wknav-brand">DramaBox <em>·</em> 集评审核风险周报</div><div class="wknav-tabs"><a class="wk-tab" href="index.html" title="12.04–12.10　12,972 条 · 拒绝率 6.14%"><span class="t">12.04–12.10<span class="wk-badge">最新</span></span></a><a class="wk-tab" href="week-1127-1203.html" title="11.27–12.03　12,949 条 · 拒绝率 6.77%"><span class="t">11.27–12.03</span></a><a class="wk-tab" href="week-1120-1126.html" title="11.20–11.26　14,133 条 · 拒绝率 7.24%"><span class="t">11.20–11.26</span></a><a class="wk-tab" href="week-1113-1119.html" title="11.13–11.19　14,505 条 · 拒绝率 7.36%"><span class="t">11.13–11.19</span></a><a class="wk-tab" href="week-1106-1112.html" title="11.06–11.12　14,020 条 · 拒绝率 7.08%"><span class="t">11.06–11.12</span></a><a class="wk-tab" href="week-1030-1105.html" title="10.30–11.05　11,852 条 · 拒绝率 5.99%"><span class="t">10.30–11.05</span></a><a class="wk-tab" href="week-1023-1029.html" title="10.23–10.29　12,418 条 · 拒绝率 6.80%"><span class="t">10.23–10.29</span></a><a class="wk-tab" href="week-1016-1022.html" title="10.16–10.22　12,182 条 · 拒绝率 6.88%"><span class="t">10.16–10.22</span></a><a class="wk-tab on" href="week-1009-1015.html" title="10.09–10.15　12,707 条 · 拒绝率 7.26%"><span class="t">10.09–10.15</span></a><a class="wk-tab" href="week-1002-1008.html" title="10.02–10.08　11,875 条 · 拒绝率 7.30%"><span class="t">10.02–10.08</span></a><a class="wk-tab" href="week-0925-1001.html" title="9.25–10.01　7,880 条 · 拒绝率 4.81%"><span class="t">9.25–10.01</span></a><a class="wk-tab" href="week-0918-0924.html" title="9.18–9.24　9,814 条 · 拒绝率 7.22%"><span class="t">9.18–9.24</span></a><a class="wk-tab" href="week-0911-0917.html" title="9.11–9.17　6,517 条 · 拒绝率 6.64%"><span class="t">9.11–9.17</span></a><a class="wk-tab" href="week-0904-0910.html" title="9.04–9.10　1,611 条 · 拒绝率 2.20%"><span class="t">9.04–9.10</span></a><a class="wk-tab" href="week-0828-0903.html" title="8.28–9.03　1,032 条 · 拒绝率 未知"><span class="t">8.28–9.03</span></a></div></div></div>
+<div class="wknav"><div class="wknav-inner"><div class="wknav-brand">DramaBox <em>·</em> 集评审核风险周报</div><div class="wknav-select"><span class="lbl">报告周次</span><div class="wk-sel-wrap"><select class="wk-sel" onchange="if(this.value)location.href=this.value"><option value="index.html">12.04–12.10（最新）　12,972 条 · 拒绝率 6.14%</option><option value="week-1127-1203.html">11.27–12.03　12,949 条 · 拒绝率 6.77%</option><option value="week-1120-1126.html">11.20–11.26　14,133 条 · 拒绝率 7.24%</option><option value="week-1113-1119.html">11.13–11.19　14,505 条 · 拒绝率 7.36%</option><option value="week-1106-1112.html">11.06–11.12　14,020 条 · 拒绝率 7.08%</option><option value="week-1030-1105.html">10.30–11.05　11,852 条 · 拒绝率 5.99%</option><option value="week-1023-1029.html">10.23–10.29　12,418 条 · 拒绝率 6.80%</option><option value="week-1016-1022.html">10.16–10.22　12,182 条 · 拒绝率 6.88%</option><option value="week-1009-1015.html" selected>10.09–10.15　12,707 条 · 拒绝率 7.26%</option><option value="week-1002-1008.html">10.02–10.08　11,875 条 · 拒绝率 7.30%</option><option value="week-0925-1001.html">9.25–10.01　7,880 条 · 拒绝率 4.81%</option><option value="week-0918-0924.html">9.18–9.24　9,814 条 · 拒绝率 7.22%</option><option value="week-0911-0917.html">9.11–9.17　6,517 条 · 拒绝率 6.64%</option><option value="week-0904-0910.html">9.04–9.10　1,611 条 · 拒绝率 2.20%</option><option value="week-0828-0903.html">8.28–9.03（基线）　1,032 条 · 拒绝率 未知</option></select></div></div></div></div>
 <div class="wrap">
 
 <header>
