@@ -104,6 +104,57 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
 .wk-sel:focus{outline:none;border-color:#175cd3;box-shadow:0 0 0 3px rgba(23,92,211,.13)}
 .wk-sel option{font-size:12.5px;font-weight:600;color:#1a1d21}
 @media(max-width:640px){.wknav-select{margin-left:0;width:100%}.wk-sel{flex:1;min-width:0}}
+
+.xb-hero{position:relative;background:var(--blue);
+ color:#fff;border-radius:16px;padding:26px 30px 24px;margin:22px 0;box-shadow:0 8px 24px rgba(23,92,211,.18)}
+.xb-hero-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;
+ background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+ padding:3px 11px;margin-bottom:14px}
+.xb-hero-h{font-size:22px;line-height:1.5;font-weight:800;letter-spacing:-.01em}
+.xb-hero-lede{font-size:13px;line-height:1.8;margin-top:12px;color:rgba(255,255,255,.92)}
+.xb-hero-lede b{color:#fff}
+.xb-focus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+@media(max-width:900px){.xb-focus{grid-template-columns:1fr}}
+.xb-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+ border-radius:13px;padding:17px 18px;box-shadow:0 2px 10px rgba(16,24,40,.04)}
+.xb-card.xb-red{border-left-color:var(--red)}
+.xb-card.xb-amber{border-left-color:var(--amber)}
+.xb-card h3{font-size:14.5px;font-weight:800;line-height:1.45;margin:12px 0 14px;color:var(--txt)}
+.xb-card-top{display:flex;align-items:center;gap:8px}
+.xb-num{font-size:11px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.xb-tag{font-size:11px;font-weight:800;color:var(--blue);background:var(--blue-bg);
+ border-radius:6px;padding:2px 8px}
+.xb-red .xb-tag{color:var(--red);background:var(--red-bg)}
+.xb-amber .xb-tag{color:var(--amber);background:var(--amber-bg)}
+.xb-level{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--amber);
+ background:var(--amber-bg);border-radius:999px;padding:2px 9px}
+.xb-line{font-size:12px;line-height:1.7;color:var(--txt);margin:7px 0}
+.xb-key{display:inline-block;font-size:10px;font-weight:800;color:var(--sub);
+ background:var(--bg);border:1px solid var(--line);border-radius:5px;
+ padding:1px 6px;margin-right:7px;vertical-align:1px}
+.xb-do{background:var(--blue-bg);border-radius:8px;padding:8px 10px;margin-top:10px;color:var(--blue);font-weight:600}
+.xb-do .xb-key{background:rgba(255,255,255,.6);color:var(--blue);border-color:transparent}
+.xb-red .xb-do{background:var(--red-bg);color:var(--red)}
+.xb-red .xb-do .xb-key{color:var(--red)}
+.xb-amber .xb-do{background:var(--amber-bg);color:var(--amber)}
+.xb-amber .xb-do .xb-key{color:var(--amber)}
+.xb-other{font-size:12.5px;line-height:1.8;color:var(--sub);margin-top:14px;
+ padding:12px 15px;background:var(--bg);border-radius:10px}
+.xb-detail{margin-top:26px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.xb-detail>summary{cursor:pointer;list-style:none;padding:15px 20px;font-size:13px;font-weight:800;
+ color:var(--blue);background:var(--blue-bg);display:flex;align-items:center;justify-content:space-between}
+.xb-detail>summary::-webkit-details-marker{display:none}
+.xb-detail>summary span{font-size:11px;font-weight:700;color:var(--sub)}
+.xb-detail[open]>summary span::after{content:"（已展开）"}
+.xb-detail-body{padding:18px 22px 26px}
+.xb-detail-body h3{font-size:14px;font-weight:800;margin:20px 0 10px;color:var(--txt)}
+.xb-detail-body h3:first-child{margin-top:4px}
+.xb-foot-note{font-size:12px;color:var(--sub);margin-top:12px;line-height:1.7}
+@media print{
+  .xb-detail>summary{display:none}
+  .xb-detail-body{display:block!important}
+  .xb-card{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -380,7 +431,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
 </section>
 
 <footer>
-  数据源：天净 · 文本风险原因排行（渠道=评论）· 2026.10.02–10.08 对比 2026.09.25–10.01　·　生成时间：2026-12-11<br>
+  数据源：天净 · 文本风险原因排行（渠道=评论）· 2026.10.02–10.08 对比 2026.09.25–10.01　·　生成时间：2026-12-31<br>
   近期策略与词库无任何改动，故不再单列策略观测；本报告基于下载报表，未做策略改动文档核验
 </footer>
 
